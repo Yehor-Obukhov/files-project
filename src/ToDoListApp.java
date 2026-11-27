@@ -14,6 +14,7 @@ public class ToDoListApp {
         if (Files.exists(path)) {
             try {
                 tasks = new ArrayList<>(Files.readAllLines(path, StandardCharsets.UTF_8));
+                removeEmptyLines(tasks);
             } catch (IOException e) {
                 System.out.println("Error loading tasks: " + e.getMessage());
             }
@@ -30,7 +31,7 @@ public class ToDoListApp {
 
             String choice = scanner.nextLine();
             switch (choice) {
-                    case "1":
+                case "1":
                     if (tasks.isEmpty()) {
                         System.out.println("No tasks yet.");
                     } else {
@@ -40,13 +41,14 @@ public class ToDoListApp {
                     }
                     break;
 
-                    case "2":
+                case "2":
                     System.out.print("Enter new task description: ");
                     String newTask = scanner.nextLine();
                     tasks.add(newTask);
+                    removeEmptyLines(tasks);
                     break;
 
-                    case "3":
+                case "3":
                     try {
                         Files.write(path, tasks, StandardCharsets.UTF_8);
                     } catch (IOException e) {
@@ -57,6 +59,14 @@ public class ToDoListApp {
 
                 default:
                     System.out.println("Invalid option. Please choose 1, 2, or 3.");
+            }
+        }
+    }
+
+    public static void removeEmptyLines(List<String> tasks) {
+        for (int i = tasks.size() - 1; i >= 0; i--) {
+            if (tasks.get(i).trim().isEmpty()) {
+                tasks.remove(i);
             }
         }
     }
